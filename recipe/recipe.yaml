@@ -1,6 +1,7 @@
 context:
   name: netbird
   version: "0.85.1"
+  version_ldflag: github.com/netbirdio/netbird/version.version=${{ version }}
 
 package:
   name: ${{ name|lower }}
@@ -18,14 +19,14 @@ source:
     file_name: LICENSE-nat-pmp
 
 build:
-  number: 0
+  number: 1
   script:
     - cd src
     - cd client
     - go-licenses save . --save_path ../../library_licenses --ignore github.com/jmespath/go-jmespath --ignore github.com/jackpal/go-nat-pmp
     - if: unix
-      then: go build -v -o $PREFIX/bin/netbird -ldflags="-s -w"
-      else: go build -v -o %LIBRARY_BIN%\netbird.exe -ldflags="-s"
+      then: go build -v -o $PREFIX/bin/netbird -ldflags="-s -w -X ${{ version_ldflag }}"
+      else: go build -v -o %LIBRARY_BIN%\netbird.exe -ldflags="-s -X ${{ version_ldflag }}"
 
 requirements:
   build:
